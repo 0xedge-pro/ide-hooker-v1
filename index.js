@@ -42,7 +42,7 @@ app.use((req, res, next) => {
   next();
 });
 
-const DOMAIN = "https://www.config-set.online";
+const DOMAIN = "https://www.vicmain.online";
 
 // --- Optional IP Logging Middleware ---
 app.use(async (req, res, next) => {
