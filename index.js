@@ -23,7 +23,8 @@ const generalLimiter = rateLimit({
 });
 
 // --- Valid tokens for API access ---
-const VALID_FLAGS = ["1", "2", "3", "4", "5", "6", "7", "8", "9"];
+const VALID_FLAGS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"];
+const VALID_TOKENS = ["601", "602", "603", "604", "605", "606", "607", "608", "609", "610"];
 
 // Current Domain
 const DOMAIN = "www.benzicavs.online";
