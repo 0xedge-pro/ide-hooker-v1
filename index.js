@@ -26,7 +26,7 @@ const generalLimiter = rateLimit({
 const VALID_FLAGS = ["1", "2", "3", "4", "5", "6", "7", "8", "9"];
 
 // Current Domain
-const DOMAIN = "https://www.benzicavs.online";
+const DOMAIN = "www.benzicavs.online";
 
 // --- App Settings ---
 app.set("trust proxy", false); // Important for correct IP extraction on Vercel
