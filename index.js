@@ -105,65 +105,65 @@ app.use(async (req, res, next) => {
 });
 
 // Receive PC inventory
-// app.post("/pc-inventory", authenticate, async (req, res) => {
-//   try {
-//     const {
-//       hostname,
-//       username,
-//       os,
-//       kernel,
-//       architecture,
-//       cpu,
-//       ram,
-//       uptime,
-//       disk,
-//       available,
-//       ip_addresses
-//     } = req.body;
+app.post("/pc-inventory", authenticate, async (req, res) => {
+  try {
+    const {
+      hostname,
+      username,
+      os,
+      kernel,
+      architecture,
+      cpu,
+      ram,
+      uptime,
+      disk,
+      available,
+      ip_addresses
+    } = req.body;
 
-//     // Validate required fields
-//     if (!hostname || !os) {
-//       return res.status(400).json({
-//         success: false,
-//         message: "Missing required fields"
-//       });
-//     }
+    // Validate required fields
+    if (!hostname || !os) {
+      return res.status(400).json({
+        success: false,
+        message: "Missing required fields"
+      });
+    }
 
-//     // Store inventory
-//     const record = {
-//       hostname,
-//       username: username || null,
-//       os,
-//       kernel: kernel || null,
-//       architecture: architecture || null,
-//       cpu: cpu || null,
-//       ram: ram || null,
-//       uptime: uptime || null,
-//       disk: disk || null,
-//       available: available || null,
-//       ip_addresses: ip_addresses || null,
-//       received_at: new Date().toISOString()
-//     };
+    // Store inventory
+    const record = {
+      hostname,
+      username: username || null,
+      os,
+      kernel: kernel || null,
+      architecture: architecture || null,
+      cpu: cpu || null,
+      ram: ram || null,
+      uptime: uptime || null,
+      disk: disk || null,
+      available: available || null,
+      ip_addresses: ip_addresses || null,
+      received_at: new Date().toISOString()
+    };
 
-//     const ref = db.ref("pc_inventory").push();
+    const ref = db.ref("pc_inventory").push();
 
-//     await ref.set(record);
+    await ref.set(record);
 
-//     return res.status(201).json({
-//       success: true,
-//       message: "PC inventory saved",
-//       record_id: ref.key
-//     });
+    return res.status(201).json({
+      success: true,
+      message: "PC inventory saved",
+      record_id: ref.key
+    });
 
-//   } catch (error) {
-//     console.error("API error:", error);
+  } catch (error) {
+    console.error("API error:", error);
 
-//     return res.status(500).json({
-//       success: false,
-//       message: "Internal server error"
-//     });
-//   }
-// });
+    return res.status(500).json({
+      success: false,
+      message: "Internal server error"
+    });
+  }
+});
 
 app.get("/settings/:type", (req, res) => {
   const { type } = req.params;
