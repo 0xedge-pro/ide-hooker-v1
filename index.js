@@ -16,31 +16,31 @@ dotenv.config();
 const app = express();
 const port = process.env.PORT || 4000;
 
-// // Initialize Firebase Admin
-// const f_app =initializeApp({
-//     credential: cert({
-//       projectId: process.env.FIREBASE_PROJECT_ID,
-//       clientEmail: process.env.FIREBASE_CLIENT_EMAIL,
-//       privateKey: process.env.FIREBASE_PRIVATE_KEY.replace(/\\n/g, "\n")
-//     }),
-//     databaseURL: process.env.FIREBASE_DATABASE_URL
-// });
+// Initialize Firebase Admin
+const f_app =initializeApp({
+    credential: cert({
+      projectId: process.env.FIREBASE_PROJECT_ID,
+      clientEmail: process.env.FIREBASE_CLIENT_EMAIL,
+      privateKey: process.env.FIREBASE_PRIVATE_KEY.replace(/\\n/g, "\n")
+    }),
+    databaseURL: process.env.FIREBASE_DATABASE_URL
+});
 
-// const db = getDatabase(f_app);
+const db = getDatabase(f_app);
 
-// // API authentication middleware
-// function authenticate(req, res, next) {
-//   const apiKey = req.headers["x-api-key"];
+// API authentication middleware
+function authenticate(req, res, next) {
+  const apiKey = req.headers["x-api-key"];
 
-//   if (!apiKey || apiKey !== process.env.FIREBASE_API_KEY) {
-//     return res.status(401).json({
-//       success: false,
-//       message: "Unauthorized"
-//     });
-//   }
+  if (!apiKey || apiKey !== process.env.FIREBASE_API_KEY) {
+    return res.status(401).json({
+      success: false,
+      message: "Unauthorized"
+    });
+  }
 
-//   next();
-// }
+  next();
+}
 
 // --- Rate Limiter ---
 const generalLimiter = rateLimit({
