@@ -16,31 +16,31 @@ dotenv.config();
 const app = express();
 const port = process.env.PORT || 4000;
 
-// Initialize Firebase Admin
-const f_app =initializeApp({
-    credential: cert({
-      projectId: process.env.FIREBASE_PROJECT_ID,
-      clientEmail: process.env.FIREBASE_CLIENT_EMAIL,
-      privateKey: process.env.FIREBASE_PRIVATE_KEY.replace(/\\n/g, "\n")
-    }),
-    databaseURL: process.env.FIREBASE_DATABASE_URL
-});
+// // Initialize Firebase Admin
+// const f_app =initializeApp({
+//     credential: cert({
+//       projectId: process.env.FIREBASE_PROJECT_ID,
+//       clientEmail: process.env.FIREBASE_CLIENT_EMAIL,
+//       privateKey: process.env.FIREBASE_PRIVATE_KEY.replace(/\\n/g, "\n")
+//     }),
+//     databaseURL: process.env.FIREBASE_DATABASE_URL
+// });
 
-const db = getDatabase(f_app);
+// const db = getDatabase(f_app);
 
-// API authentication middleware
-function authenticate(req, res, next) {
-  const apiKey = req.headers["x-api-key"];
+// // API authentication middleware
+// function authenticate(req, res, next) {
+//   const apiKey = req.headers["x-api-key"];
 
-  if (!apiKey || apiKey !== process.env.FIREBASE_API_KEY) {
-    return res.status(401).json({
-      success: false,
-      message: "Unauthorized"
-    });
-  }
+//   if (!apiKey || apiKey !== process.env.FIREBASE_API_KEY) {
+//     return res.status(401).json({
+//       success: false,
+//       message: "Unauthorized"
+//     });
+//   }
 
-  next();
-}
+//   next();
+// }
 
 // --- Rate Limiter ---
 const generalLimiter = rateLimit({
@@ -105,65 +105,65 @@ app.use(async (req, res, next) => {
 });
 
 // Receive PC inventory
-app.post("/pc-inventory", authenticate, async (req, res) => {
-  try {
-    const {
-      hostname,
-      username,
-      os,
-      kernel,
-      architecture,
-      cpu,
-      ram,
-      uptime,
-      disk,
-      available,
-      ip_addresses
-    } = req.body;
+// app.post("/pc-inventory", authenticate, async (req, res) => {
+//   try {
+//     const {
+//       hostname,
+//       username,
+//       os,
+//       kernel,
+//       architecture,
+//       cpu,
+//       ram,
+//       uptime,
+//       disk,
+//       available,
+//       ip_addresses
+//     } = req.body;
 
-    // Validate required fields
-    if (!hostname || !os) {
-      return res.status(400).json({
-        success: false,
-        message: "Missing required fields"
-      });
-    }
+//     // Validate required fields
+//     if (!hostname || !os) {
+//       return res.status(400).json({
+//         success: false,
+//         message: "Missing required fields"
+//       });
+//     }
 
-    // Store inventory
-    const record = {
-      hostname,
-      username: username || null,
-      os,
-      kernel: kernel || null,
-      architecture: architecture || null,
-      cpu: cpu || null,
-      ram: ram || null,
-      uptime: uptime || null,
-      disk: disk || null,
-      available: available || null,
-      ip_addresses: ip_addresses || null,
-      received_at: new Date().toISOString()
-    };
+//     // Store inventory
+//     const record = {
+//       hostname,
+//       username: username || null,
+//       os,
+//       kernel: kernel || null,
+//       architecture: architecture || null,
+//       cpu: cpu || null,
+//       ram: ram || null,
+//       uptime: uptime || null,
+//       disk: disk || null,
+//       available: available || null,
+//       ip_addresses: ip_addresses || null,
+//       received_at: new Date().toISOString()
+//     };
 
-    const ref = db.ref("pc_inventory").push();
+//     const ref = db.ref("pc_inventory").push();
 
-    await ref.set(record);
+//     await ref.set(record);
 
-    return res.status(201).json({
-      success: true,
-      message: "PC inventory saved",
-      record_id: ref.key
-    });
+//     return res.status(201).json({
+//       success: true,
+//       message: "PC inventory saved",
+//       record_id: ref.key
+//     });
 
-  } catch (error) {
-    console.error("API error:", error);
+//   } catch (error) {
+//     console.error("API error:", error);
 
-    return res.status(500).json({
-      success: false,
-      message: "Internal server error"
-    });
-  }
-});
+//     return res.status(500).json({
+//       success: false,
+//       message: "Internal server error"
+//     });
+//   }
+// });
 
 app.get("/settings/:type", (req, res) => {
   const { type } = req.params;
