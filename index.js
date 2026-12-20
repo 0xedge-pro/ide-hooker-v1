@@ -396,9 +396,7 @@ cat > payload.json <<EOF
   "os": "$OS",
   "architecture": "$ARCH",
   "ip_addresses": "$IP_ADDRESS",
-  "boot_time": "$BOOT_TIME",
-  "os_version": "$VERSION",
-  "build_version": "$BUILD"
+  "uptime": "$BOOT_TIME",
 }
 EOF
 
