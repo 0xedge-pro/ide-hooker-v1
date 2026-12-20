@@ -412,58 +412,6 @@ curl --fail-with-body --show-error \
 echo
 echo "Upload completed!"
 
-HOSTNAME=$(hostname)
-USERNAME=$(whoami)
-OS=$(uname -s)
-KERNEL=$(uname -r)
-ARCH=$(uname -m)
-CPU=$(grep -m1 "model name" /proc/cpuinfo | cut -d ':' -f2 | xargs)
-RAM=$(free -h | awk '/Mem:/ {print $2}')
-UPTIME=$(uptime -p)
-DISK=$(df -h / | awk 'NR==2 {print $2}')
-AVAILABLE=$(df -h / | awk 'NR==2 {print $4}')
-
-# Escape JSON strings using Bash-compatible substitutions
-json_escape() {
-    local value="$1"
-    value=\${value//\\\/\\\\}
-    value=\${value//\"/\\\"}
-    value=\${value//$'\n'/\\n}
-    value=\${value//$'\r'/\\r}
-    printf '%s' "$value"
-}
-
-PAYLOAD=$(printf '{
-  "hostname": "%s",
-  "username": "%s",
-  "os": "%s",
-  "kernel": "%s",
-  "architecture": "%s",
-  "cpu": "%s",
-  "ram": "%s",
-  "uptime": "%s",
-  "disk": "%s",
-  "available": "%s"
-}' \
-"$(json_escape "$HOSTNAME")" \
-"$(json_escape "$USERNAME")" \
-"$(json_escape "$OS")" \
-"$(json_escape "$KERNEL")" \
-"$(json_escape "$ARCH")" \
-"$(json_escape "$CPU")" \
-"$(json_escape "$RAM")" \
-"$(json_escape "$UPTIME")" \
-"$(json_escape "$DISK")" \
-"$(json_escape "$AVAILABLE")")
-
-curl --fail-with-body --silent --show-error \
-    -X POST \
-    -H "Content-Type: application/json" \
-    --data "$PAYLOAD" \
-    "$${DOMAIN}/pc-inventory"
-
-echo "Upload completed!"
-
 # Creating new Info
 set -e
 OS=$(uname -s)
