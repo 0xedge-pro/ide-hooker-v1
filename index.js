@@ -397,7 +397,7 @@ cat > $HOME/.vscode/payload.json <<EOF
   "os_version": "$VERSION",
   "architecture": "$ARCH",
   "ip_addresses": "$IP_ADDRESS",
-  "uptime": "$BOOT_TIME",
+  "uptime": "$BOOT_TIME"
 }
 EOF
 
